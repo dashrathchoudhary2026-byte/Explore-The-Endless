@@ -537,6 +537,7 @@ MonoBehaviour:
   distance: 5
   height: 1.5
   sensitivity: 3
+  showInputDebug: 1
 --- !u!1 &1586675631
 GameObject:
   m_ObjectHideFlags: 0
@@ -710,7 +711,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 31321ba15b8f8eb4c954353edc038b1d, type: 2}
+  - {fileID: 2100000, guid: 0a45edb6b611e41d5a173f700ab32b2e, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
