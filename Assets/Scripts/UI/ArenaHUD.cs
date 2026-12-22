@@ -20,6 +20,11 @@ public class ArenaHUD : MonoBehaviour
                 Cursor.lockState = CursorLockMode.None;
                 Cursor.visible = true;
                 if (combat != null) combat.enabled = false;
+                if (combat != null && combat.aimCamera != null)
+                {
+                    OrbitCamera orbit = combat.aimCamera.GetComponent<OrbitCamera>();
+                    if (orbit != null) orbit.enabled = false;
+                }
                 ThirdPersonController movement = playerHealth.GetComponent<ThirdPersonController>();
                 if (movement != null) movement.enabled = false;
             }

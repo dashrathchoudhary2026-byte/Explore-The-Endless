@@ -16,7 +16,7 @@ public class ElementalCombat : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.Alpha2)) selected = Element.Ice;
         if (Input.GetKeyDown(KeyCode.Alpha3)) selected = Element.Electricity;
         if (Input.GetKeyDown(KeyCode.Alpha4)) selected = Element.Wind;
-        if (!Input.GetMouseButtonDown(0) || Time.time < nextCast || aimCamera == null) return;
+        if (Cursor.lockState != CursorLockMode.Locked || !Input.GetMouseButtonDown(0) || Time.time < nextCast || aimCamera == null) return;
         nextCast = Time.time + cooldown;
         Ray ray = aimCamera.ViewportPointToRay(new Vector3(0.5f, 0.5f, 0f));
         RaycastHit[] hits = Physics.RaycastAll(ray, range);
