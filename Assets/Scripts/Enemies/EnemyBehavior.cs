@@ -8,6 +8,7 @@ public class EnemyBehavior : MonoBehaviour
     public float attackRange = 1.8f;
     public float damage = 10f;
     public float attackInterval = 1f;
+    public Animator animator;
     private Health health;
     private Health playerHealth;
     private float nextAttack;
@@ -29,6 +30,9 @@ public class EnemyBehavior : MonoBehaviour
         if (player == null || (playerHealth != null && !playerHealth.IsAlive)) return;
         Vector3 delta = player.position - transform.position;
         delta.y = 0f;
+        if (animator != null)
+         animator.SetFloat("Speed", delta.magnitude > attackRange ? 1f : 0f);
+
         if (delta.magnitude > attackRange)
         {
             Vector3 direction = delta.normalized;
@@ -37,6 +41,9 @@ public class EnemyBehavior : MonoBehaviour
         }
         else if (Time.time >= nextAttack && playerHealth != null)
         {
+            if(animator != null)
+                animator.SetTrigger("Attack");
+            
             playerHealth.TakeDamage(damage);
             nextAttack = Time.time + attackInterval;
         }
