@@ -3,7 +3,7 @@ using UnityEngine;
 [RequireComponent(typeof(Health))]
 public class EnemyHealthBar : MonoBehaviour
 {
-    public float heightOffset = 2f;               // above the capsule's centre
+    public float heightOffset = 1.4f;               // above the capsule's centre
     public Vector2 size = new Vector2(80f, 10f);    // in screen pixels
 
     private Health health;
